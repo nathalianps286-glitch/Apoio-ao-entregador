@@ -1,0 +1,6 @@
+{
+  "name": "RotaVoz — Roteirizador Inteligente & Copiloto de Entregas",
+  "description": "Roteirizador logístico com agrupamento automático de pacotes por endereço e proximidade, auxiliar de bordo por voz, organização colorida no carro, scanner de etiquetas, importação Shopee/XLSX e envio via WhatsApp com número do pedido.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      window.addEventListener(
+        'unhandledrejection',
+        function (e) {
+          var msg = e && e.reason ? String(e.reason.message || e.reason) : '';
+          if (
+            msg.indexOf('WebSocket closed without opened') !== -1 ||
+            msg.indexOf('failed to connect to websocket') !== -1
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true
+      );
+      window.addEventListener(
+        'error',
+        function (e) {
+          var msg = e && e.message ? String(e.message) : '';
+          if (
+            msg.indexOf('WebSocket closed without opened') !== -1 ||
+            msg.indexOf('failed to connect to websocket') !== -1
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true
+      );
+    </script>
+    <title>RotaVoz — Roteirizador Inteligente & Copiloto de Entregas</title>
+    <meta name="application-name" content="Entregador" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Entregador" />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta
+      name="description"
+      content="Roteirizador logístico com agrupamento automático de pacotes por endereço e proximidade, auxiliar de bordo por voz, organização colorida no carro, scanner de etiquetas, importação Shopee/XLSX e envio via WhatsApp com número do pedido."
+    />
+    <meta property="og:title" content="RotaVoz — Roteirizador Inteligente & Copiloto de Entregas" />
+    <meta
+      property="og:description"
+      content="Roteirizador logístico com agrupamento automático de pacotes por endereço e proximidade, auxiliar de bordo por voz, organização colorida no carro, scanner de etiquetas, importação Shopee/XLSX e envio via WhatsApp com número do pedido."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
